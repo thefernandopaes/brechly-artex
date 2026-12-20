@@ -1,0 +1,21 @@
+# Brechly override for ARTEX v0.7.1. Use with:
+#   docker compose -f docker-compose.yml -f docker-compose.brechly.yml up -d
+# ARTEX is reachable only from the Brechly panel and worker on the internal
+# network "artex-internal"; no port is published on the host.
+services:
+  artex:
+    ports: !reset []
+    networks:
+      - default
+      - runner-net
+      - artex-internal
+    environment:
+      ARTEX_SANDBOX: required
+      ARTEX_TASK_BUDGET_TOKENS: "10000000"
+      ARTEX_UPDATE_CHECK: "0"
+      ARTEX_NOISE_PROFILE: balanced
+      ARTEX_TARGET_USER_AGENT: "Brechly-Scanner (+https://brechly.mockaagency.com/abuso)"
+
+networks:
+  artex-internal:
+    external: true
